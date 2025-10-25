@@ -1,7 +1,7 @@
 const indexRouter = require("express").Router();
 
 indexRouter.get("/", (req, res) => {
-  res.render("index");
+  res.render("home");
 });
 
 module.exports = indexRouter;
