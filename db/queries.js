@@ -1,6 +1,36 @@
 const pool = require("@/db/pool");
 
-exports.addCategory = async (name) => {
+exports.getAllCategory = async () => {
+  try {
+    const { rows } = await pool.query(`SELECT * FROM categories;`);
+    return rows;
+  } catch (error) {
+    throw new Error("Failed to load categories", error);
+  }
+};
+
+exports.getAllProduct = async () => {
+  try {
+    const { rows } = await pool.query(`SELECT * FROM products;`);
+    return rows;
+  } catch (error) {
+    throw new Error("Failed to load products", error);
+  }
+};
+
+exports.getProductCategory = async (category_id) => {
+  try {
+    const { rows } = await pool.query(
+      `SELECT * FROM products WHERE category_id = $1;`,
+      [category_id]
+    );
+    return rows;
+  } catch (error) {
+    throw new Error("Failed to find products", error);
+  }
+};
+
+exports.createCategory = async (name) => {
   await pool.query(`INSERT INTO categories (name) VALUES ($1);`, [name]);
 };
 

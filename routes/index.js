@@ -1,10 +1,7 @@
 const indexRouter = require("express").Router();
-const { addCategoryController } = require('@/controllers/index');
+const { getHomePage, addCategoryController } = require('@/controllers/index');
 
-indexRouter.get("/", (req, res) => {
-  res.render("home");
-});
-
+indexRouter.get("/", getHomePage);
 indexRouter.post('/', addCategoryController);
 
 module.exports = indexRouter;
