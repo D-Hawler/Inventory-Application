@@ -1,10 +1,16 @@
 const express = require("express");
 const path = require("node:path");
 require("module-alias/register");
+require("dotenv").config();
 
 const indexRouter = require("@/routes");
+const init = require("@/db/init");
 
 const app = express();
+
+(async () => {
+  await init();
+})();
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
@@ -12,7 +18,7 @@ app.set("view engine", "ejs");
 app.use(express.static("public"));
 app.use("/", indexRouter);
 
-const PORT = 3000;
+const PORT = process.env.PORT;
 app.listen(PORT, (error) => {
   if (error) throw new Error(error);
 
