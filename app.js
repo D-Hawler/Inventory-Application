@@ -4,7 +4,7 @@ require("module-alias/register");
 require("dotenv").config();
 
 const indexRouter = require("@/routes");
-const init = require("@/db/init");
+const { init } = require("@/db/init");
 
 const app = express();
 
