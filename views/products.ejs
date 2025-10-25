@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/mainStyles.css" />
+    <title>IA - Products</title>
+</head>
+<body>
+    <%- include('components/header') %>
+    <main>
+        <%- include('components/navigation') %> 
+        <div class="productsArea">
+            <% if (products) { %>
+                <% products.forEach((product) => { %>
+                    <%- include('components/card', { product }) %> 
+                <% }); %>
+            <% }; %>
+        </div>
+    </main>
+    <%- include('components/footer') %>
+</body>
+</html>
