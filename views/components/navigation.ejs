@@ -1,17 +1,23 @@
 <nav>
   <div>
     <% if (categorys) { %>
-      <p>Categories:</p>
-        <ul>
-          <% categorys.forEach((category) => { %>
-            <li><%= category.name %></li>
-          <% }); %>
-        </ul>
+    <p>Categories:</p>
+    <ul>
+      <% categorys.forEach((category) => { %>
+        <li><a href="/products/<%= category.name %>" method="GET"><%= category.name %></a></li>
+      <% }); %>
+    </ul>
     <% } %>
   </div>
   <form action="/" method="POST">
     <label for="categoryName">Category name:</label>
-    <input type="text" id="categoryName" name="categoryName" minlength="4" maxlength="100" />
+    <input
+      type="text"
+      id="categoryName"
+      name="categoryName"
+      minlength="4"
+      maxlength="100"
+    />
     <button type="submit">Create</button>
   </form>
 </nav>
