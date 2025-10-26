@@ -32,7 +32,14 @@ exports.getProductCategory = async (category_id) => {
 
 exports.createCategory = async (name) => {
   try {
-    await pool.query(`INSERT INTO categories (name) VALUES ($1);`, [name]);
+    const { rows } = await pool.query(
+      `SELECT * FROM categories WHERE name = $1;`,
+      [name]
+    );
+
+    if (rows.length === 0) {
+      await pool.query(`INSERT INTO categories (name) VALUES ($1);`, [name]);
+    }
   } catch (error) {
     throw new Error("Failed to create category", error);
   }
@@ -40,10 +47,17 @@ exports.createCategory = async (name) => {
 
 exports.addProduct = async (name, price, quantity, category_id) => {
   try {
-    await pool.query(
-      `INSERT INTO products (name, price, quantity, category_id) VALUES ($1, $2, $3, $4);`,
-      [name, price, quantity, category_id]
+    const { rows } = await pool.query(
+      `SELECT * FROM products WHERE name = $1;`,
+      [name]
     );
+
+    if (rows.length === 0) {
+      await pool.query(
+        `INSERT INTO products (name, price, quantity, category_id) VALUES ($1, $2, $3, $4);`,
+        [name, price, quantity, category_id]
+      );
+    }
   } catch (error) {
     throw new Error("Failed to add products", error);
   }

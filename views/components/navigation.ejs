@@ -4,10 +4,13 @@
     <p>Categories:</p>
     <ul>
       <% categorys.forEach((category) => { %>
-        <li><a href="/products/<%= category.name %>" method="GET"><%= category.name %></a></li>
+      <li>
+        <a href="/products/<%= category.name %>" method="GET"><%= category.name %></a>
+      </li>
       <% }); %>
     </ul>
     <% } %>
+    <a href="/products" method="GET" class="button">All products</a>
   </div>
   <form action="/" method="POST">
     <label for="categoryName">Category name:</label>
@@ -17,6 +20,7 @@
       name="categoryName"
       minlength="4"
       maxlength="100"
+      required
     />
     <button type="submit">Create</button>
   </form>

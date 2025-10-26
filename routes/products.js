@@ -1,7 +1,9 @@
 const productsRouter = require("express").Router();
-const { getProductsPage, getCategoryPage } = require("@/controllers/products");
+const controllers = require("@/controllers/products");
 
-productsRouter.get("/", getProductsPage);
-productsRouter.get("/:categoryName", getCategoryPage);
+productsRouter.get("/", controllers.getProductsPage);
+productsRouter.post("/", controllers.addProductController);
+
+productsRouter.get("/:categoryName", controllers.getCategoryPage);
 
 module.exports = productsRouter;

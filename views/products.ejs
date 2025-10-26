@@ -1,23 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/mainStyles.css" />
     <title>IA - Products</title>
-</head>
-<body>
+  </head>
+  <body>
     <%- include('components/header') %>
     <main>
-        <%- include('components/navigation') %> 
-        <div class="productsArea">
-            <% if (products) { %>
-                <% products.forEach((product) => { %>
-                    <%- include('components/card', { product }) %> 
-                <% }); %>
-            <% }; %>
+      <%- include('components/navigation') %>
+      <div class="productsArea">
+        <form action="/products" method="POST">
+          <div>
+            <label for="nameProduct">Product name:</label>
+            <input type="text" id="nameProduct" name="nameProduct" required />
+          </div>
+
+          <div>
+            <label for="priceProduct">Product price:</label>
+            <input type="number" id="priceProduct" name="priceProduct" required />
+          </div>
+
+          <div>
+            <label for="quantityProduct">Product quantity:</label>
+            <input
+              type="number"
+              id="quantityProduct"
+              name="quantityProduct"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="category_id">Product category:</label>
+            <input type="number" id="category_id" name="category_id" required />
+          </div>
+
+          <button type="submit">Add product</button>
+        </form>
+        <div>
+          <% if (products) { %>
+            <% products.forEach((product) => { %>
+              <%- include('components/card', { product }) %>
+            <% }); %>
+          <% }; %>
         </div>
+      </div>
     </main>
     <%- include('components/footer') %>
-</body>
+  </body>
 </html>
