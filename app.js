@@ -22,6 +22,11 @@ app.use("/", indexRouter);
 
 app.use("/products", productsRouter);
 
+app.use((err, req, res, next) => {
+  console.log(err);
+  res.render('error', {back: req.headers.referer});
+});
+
 const PORT = process.env.PORT;
 app.listen(PORT, (error) => {
   if (error) throw new Error(error);

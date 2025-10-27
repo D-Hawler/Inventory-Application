@@ -1,13 +1,21 @@
 const db = require("@/db/queries");
 
-exports.getHomePage = async (req, res) => {
-  const categorys = await db.getAllCategory();
-  res.render("home", { categorys });
+exports.getHomePage = async (req, res, next) => {
+  try {
+    const categorys = await db.getAllCategory();
+    res.render("home", { categorys });
+  } catch (error) {
+    next(error);
+  }
 };
 
-exports.addCategoryController = async (req, res) => {
-  const { categoryName } = req.body;
-  await db.createCategory(categoryName);
+exports.addCategoryController = async (req, res, next) => {
+  try {
+    const { categoryName } = req.body;
+    await db.createCategory(categoryName);
 
-  res.redirect("/");
+    res.redirect("/");
+  } catch (error) {
+    next(error);
+  }
 };
