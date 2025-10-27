@@ -58,7 +58,31 @@ exports.addProduct = async (name, price, quantity, category_id) => {
         [name, price, quantity, category_id]
       );
     }
+
+    if (rows.length > 0) {
+      await pool.query(
+        `UPDATE products SET name = $1, price = $2, quantity = $3, category_id = $4 WHERE id = $5`,
+        [name, price, quantity, category_id, rows[0].id]
+      );
+    }
   } catch (error) {
     throw new Error(`Failed to add products: ${error.message}`);
+  }
+};
+
+exports.deleteProduct = async (id) => {
+  try {
+    await pool.query(`DELETE FROM products WHERE id = $1`, [id]);
+  } catch (error) {
+    throw new Error(`Failed to delete products: ${error.message}`);
+  }
+};
+
+exports.deleteCategory = async (id) => {
+  try {
+    await pool.query(`DELETE FROM products WHERE category_id = $1`, [id]);
+    await pool.query(`DELETE FROM categories WHERE id = $1`, [id]);
+  } catch (error) {
+    throw new Error(`Failed to delete category: ${error.message}`);
   }
 };

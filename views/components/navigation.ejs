@@ -6,6 +6,8 @@
       <% categorys.forEach((category) => { %>
       <li>
         <a href="/products/<%= category.name %>" method="GET"><%= category.name %></a>
+        <br />
+        <a href="/products/deleteCategory?id=<%= category.id %>" method="GET">(DELETE)</a>
       </li>
       <% }); %>
     </ul>

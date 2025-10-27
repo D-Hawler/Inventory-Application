@@ -53,3 +53,25 @@ exports.addProductController = async (req, res, next) => {
     next(error);
   }
 };
+
+exports.deleteProductController = async (req, res, next) => {
+  try {
+    const { id } = req.query;
+    await db.deleteProduct(id);
+
+    res.redirect(req.headers.referer);
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.deleteCategoryController = async (req, res, next) => {
+  try {
+    const { id } = req.query;
+    await db.deleteCategory(id);
+
+    res.redirect(req.headers.referer);
+  } catch (error) {
+    next(error);
+  }
+};
