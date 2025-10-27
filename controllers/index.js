@@ -14,7 +14,7 @@ exports.addCategoryController = async (req, res, next) => {
     const { categoryName } = req.body;
     await db.createCategory(categoryName);
 
-    res.redirect("/");
+    res.redirect(req.headers.referer);
   } catch (error) {
     next(error);
   }
